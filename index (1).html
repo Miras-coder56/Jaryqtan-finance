@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang="kk"><head><meta charset="utf-8"><title>Jaryqtan finance</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#7b61ff">
+<style>
+:root{--bg:#fff;--card:#f6f5fc;--tx:#111;--mu:#6b7280;--g:#7b61ff;--gs:#eee9ff;--rd:#e5484d;--line:rgba(128,128,128,.2)}
+@media(prefers-color-scheme:dark){:root{--bg:#111314;--card:#1c1f21;--tx:#f2f3f4;--mu:#9aa1a9;--gs:#2a2250;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 Inter,-apple-system,"SF Pro Display",system-ui,sans-serif}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}small,.mu{color:var(--mu)}.neg{color:var(--rd)}
+header{display:none;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 4px;max-width:480px;margin:auto}
+body.in header{display:flex}h1{display:flex;align-items:center;gap:9px;font-size:19px;margin:0;font-weight:800}h1 i{color:var(--g);font-style:normal;font-weight:600}
+.lg{width:32px;height:32px;border-radius:11px;background:linear-gradient(135deg,#9b82ff,#6a4be0);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:17px}
+#bn{background:var(--card);border-radius:50%;width:38px;height:38px;font-size:17px;position:relative}#bell{position:absolute;top:-3px;right:-3px;background:var(--rd);color:#fff;border-radius:9px;font-size:10px;padding:0 5px}#bell:empty{display:none}
+main{max-width:480px;margin:auto;padding:8px 16px 120px;animation:f .25s}@keyframes f{from{opacity:0;transform:translateY(6px)}}
+.card{background:var(--card);border-radius:24px;padding:16px;margin:10px 0}h3{font-size:17px;margin:22px 0 8px}h2{margin:4px 0 0;font-size:22px}
+.hero{background:linear-gradient(135deg,#8b6cff,#6a4be0 60%,#4a2fb0);color:#fff;border-radius:28px;padding:22px 20px 18px;margin:6px 0 14px;box-shadow:0 14px 34px rgba(106,75,224,.35)}
+.hero small{color:rgba(255,255,255,.82)}.hero h2{font-size:34px;margin:2px 0 16px}.hr{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hr>div{background:rgba(255,255,255,.17);border-radius:16px;padding:10px 12px}.hr b{display:block;font-size:17px}
+.btn{background:linear-gradient(135deg,#8b6cff,#6a4be0);color:#fff;border-radius:16px;padding:12px 16px;font-weight:600;width:100%}.btn.s{width:auto;padding:6px 11px;font-size:13px}.btn.o{background:var(--card);color:var(--tx);box-shadow:inset 0 0 0 1px var(--line)}.btn:disabled{opacity:.5}
+input,select{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font:inherit;font-size:16px;margin:4px 0}input:focus,select:focus{outline:2px solid var(--g);border-color:transparent}
+label{font-size:12px;color:var(--mu)}.li{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.g1{flex:1;min-width:0}
+.av{width:36px;height:36px;border-radius:50%;background:var(--gs);color:var(--g);display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.st{font-size:11px;padding:2px 8px;border-radius:9px;background:rgba(128,128,128,.15)}.confirmed,.paid{background:var(--gs);color:var(--g)}.rejected{background:#fde8e8;color:var(--rd)}.disputed{background:#fff3d6;color:#b7791f}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{padding:5px 11px;border-radius:14px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);font-size:13px;cursor:pointer}.chip.on{background:var(--g);color:#fff;box-shadow:none}
+.item{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}.row{display:flex;gap:6px;align-items:center}.x{color:var(--mu);padding:6px}
+.tabs{display:flex;gap:6px;margin:8px 0}.tabs button{flex:1;padding:9px;border-radius:12px;background:var(--card)}.tabs .on{background:var(--g);color:#fff}
+nav{display:none;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:456px;margin:auto;background:var(--bg);border-radius:26px;padding:8px 6px;box-shadow:0 10px 34px rgba(0,0,0,.16);justify-content:space-around}
+body.in nav{display:flex}nav button{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mu);padding:6px 14px;border-radius:18px}nav b{font-size:20px;font-weight:400}nav .on{background:var(--gs);color:var(--g);font-weight:600}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;z-index:9}.ov.open{display:flex;align-items:flex-end}
+.sh{background:var(--bg);width:100%;max-width:480px;margin:auto;max-height:85vh;overflow:auto;border-radius:24px 24px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:100px;background:#111;color:#fff;padding:10px 16px;border-radius:14px;display:none;z-index:20;max-width:90%}
+.auth{max-width:380px;margin:0 auto;padding:12vh 20px 40px;text-align:center}.auth .lg{width:56px;height:56px;border-radius:18px;font-size:28px;margin-bottom:10px}.auth input{text-align:left}
+</style></head><body>
+<header><h1><span class="lg">J</span>Jaryqtan <i>finance</i></h1><button id="bn" onclick="openN()">🔔<span id="bell"></span></button></header>
+<main id="app"></main>
+<nav><button data-t="home" onclick="go('home')"><b>🏠</b>Басты</button><button data-t="split" onclick="go('split')"><b>➗</b>Бөлу</button><button data-t="friends" onclick="go('friends')"><b>👥</b>Достар</button><button data-t="prof" onclick="go('prof')"><b>👤</b>Профиль</button></nav>
+<div class="ov" id="ov" onclick="if(event.target==this)cl()"><div class="sh" id="sh"></div></div><div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const sb=supabase.createClient('https://wwbmmbtgjyssekqihwaf.supabase.co','sb_publishable_negoNO3u_kr2E0r7ZUvK1w_DVgJvTxm');
+let U,P,PE={},FR=[],EX=[],PY=[],BL=[],NT=[],tab='home',D=null,SR=[],AM='in';
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('ru-RU').replace(/\u00a0|\u202f/g,' ')+' ₸',fd=d=>new Date(d).toLocaleDateString('kk-KZ',{day:'numeric',month:'short'});
+const nm=id=>id==U?.id?'Мен':(PE[id]?.name||'Қолданушы'),av=id=>`<span class="av">${E(nm(id)[0])}</span>`;
+const ST={pending:'Күтуде',confirmed:'Расталды',rejected:'Қабылданбады',disputed:'Дау',paid:'Төленді'},chip=s=>`<span class="st ${s}">${ST[s]}</span>`;
+const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3000)};
+const sheet=h=>{$('sh').innerHTML=h;$('ov').classList.add('open')},cl=()=>$('ov').classList.remove('open');
+const go=t=>{tab=t;render();scrollTo(0,0)};
+const tt=e=>e.expense_items.reduce((s,i)=>s+i.price,0);
+function shares(e){const r={};e.expense_items.forEach(it=>{const w=it.item_participants.map(p=>p.user_id).sort(),k=w.length,b=Math.floor(it.price/k),rm=it.price-b*k;w.forEach((u,i)=>r[u]=(r[u]||0)+b+(i<rm?1:0))});return r}
+function stat(e){const v=e.expense_approvals.map(a=>a.status);if(v.includes('no'))return'rejected';if(v.includes('ask'))return'disputed';return v.every(x=>x=='ok')?'confirmed':'pending'}
+const friends=()=>FR.filter(f=>f.status=='accepted').map(f=>f.requester==U.id?f.addressee:f.requester);
+/* ---------- auth ---------- */
+function authView(){document.body.classList.remove('in');$('app').innerHTML=`<div class="auth"><span class="lg">J</span><h1 style="justify-content:center">Jaryqtan <i>finance</i></h1><p class="mu">Әділ бөліс. Ақылды жұмса.</p>
+<div class="tabs"><button class="${AM=='in'?'on':''}" onclick="AM='in';authView()">Кіру</button><button class="${AM=='up'?'on':''}" onclick="AM='up';authView()">Тіркелу</button></div>
+${AM=='up'?'<input id="an" placeholder="Атыңыз" maxlength="40">':''}<input id="ae" type="email" placeholder="Email" autocomplete="email"><input id="ap" type="password" placeholder="Құпиясөз (кемінде 6 таңба)" autocomplete="${AM=='in'?'current-password':'new-password'}">
+<button class="btn" id="ab" onclick="doAuth()">${AM=='in'?'Кіру':'Тіркелу'}</button></div>`}
+async function doAuth(){const e=$('ae').value.trim(),p=$('ap').value,n=AM=='up'?$('an').value.trim():'';
+if(!/^\S+@\S+\.\S+$/.test(e))return toast('Email дұрыс емес');if(p.length<6)return toast('Құпиясөз кемінде 6 таңба болсын');if(AM=='up'&&!n)return toast('Атыңызды жазыңыз');
+$('ab').disabled=true;const r=AM=='in'?await sb.auth.signInWithPassword({email:e,password:p}):await sb.auth.signUp({email:e,password:p,options:{data:{name:n}}});
+$('ab').disabled=false;if(r.error)return toast(r.error.message.includes('Invalid login')?'Email немесе құпиясөз қате':r.error.message);
+if(!r.data.session)return toast('Поштаңызға жіберілген сілтемемен email-ды растаңыз да, кіріңіз');start(r.data.session.user)}
+async function out(){await sb.auth.signOut();location.reload()}
+/* ---------- data ---------- */
+async function start(u){U=u;const{data}=await sb.from('profiles').select('*').eq('id',u.id).single();P=data||{name:'',username:null};
+['notifications','expense_approvals','payments'].reduce((c,t)=>c.on('postgres_changes',{event:'*',schema:'public',table:t},load),sb.channel('live')).subscribe();document.body.classList.add('in');await load()}
+async function load(){if(!U)return;const[fr,ex,py,bl,nt]=await Promise.all([sb.from('friendships').select('*'),sb.from('expenses').select('*,expense_items(*,item_participants(user_id)),expense_approvals(*)').order('created_at',{ascending:false}),
+sb.from('payments').select('*').order('created_at',{ascending:false}),sb.rpc('my_balances'),sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(30)]);
+const er=[fr,ex,py,bl,nt].find(x=>x.error);if(er)toast('Қате: '+er.error.message);
+FR=fr.data||[];EX=ex.data||[];PY=py.data||[];BL=bl.data||[];NT=nt.data||[];
+const ids=new Set([U.id]);FR.forEach(f=>{ids.add(f.requester);ids.add(f.addressee)});EX.forEach(e=>{ids.add(e.payer);e.expense_items.forEach(i=>i.item_participants.forEach(p=>ids.add(p.user_id)))});PY.forEach(p=>{ids.add(p.from_user);ids.add(p.to_user)});
+const pr=await sb.from('profiles').select('id,name,username').in('id',[...ids]);PE={};(pr.data||[]).forEach(p=>PE[p.id]=p);render()}
+function render(){if(!U)return;$('app').innerHTML=({home,split,friendsV,prof})[tab]();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==tab));$('bell').textContent=NT.filter(n=>!n.read).length||''}
+async function openN(){sheet(`<h3 style="margin-top:0">Хабарландырулар</h3>${NT.map(n=>`<div class="li"><div class="g1">${E(n.text)}<br><small>${fd(n.created_at)}</small></div></div>`).join('')||'<p class="mu">Әзірге бос.</p>'}`);
+if(NT.some(n=>!n.read)){await sb.from('notifications').update({read:true}).eq('user_id',U.id).eq('read',false);NT.forEach(n=>n.read=true);$('bell').textContent=''}}
+/* ---------- views ---------- */
+const eRow=e=>{const my=shares(e)[U.id]||0;return`<div class="li" onclick="show('${e.id}')">${av(e.payer)}<div class="g1"><b>${E(e.title)}</b><br><small>${E(nm(e.payer))} төледі: ${fmt(tt(e))} · ${fd(e.created_at)}</small></div><div style="text-align:right">${chip(stat(e))}<br><small>${my?'Сіздің үлесіңіз '+fmt(my):''}</small></div></div>`};
+const myWait=()=>EX.filter(e=>e.expense_approvals.some(a=>a.user_id==U.id&&a.status=='wait'));
+function home(){let a=0,b=0;BL.forEach(x=>x.amount>0?a+=x.amount:b-=x.amount);const n=new Date(),ms=EX.filter(e=>stat(e)!='rejected'&&new Date(e.created_at).getMonth()==n.getMonth()&&new Date(e.created_at).getFullYear()==n.getFullYear()).reduce((s,e)=>s+(shares(e)[U.id]||0),0);
+const w=myWait(),pp=PY.filter(p=>p.to_user==U.id&&p.status=='sent');
+return`<p class="mu" style="margin:2px">Сәлем, ${E(P.name)} 👋</p>${P.username?'':`<div class="card" onclick="go('prof')"><b>Логин қойыңыз</b><br><small>Достарыңыз сізді табуы үшін профильде логин жазыңыз →</small></div>`}
+<div class="hero"><small>Осы айдағы шығын</small><h2>${fmt(ms)}</h2><div class="hr"><div><small>Сізге қарыз</small><b>${fmt(a)}</b></div><div><small>Сіз қарызсыз</small><b>${fmt(b)}</b></div></div></div>
+<button class="btn" onclick="newExp()">＋ Жаңа шығын</button>
+${w.length?`<h3>Сіздің растауыңызды күтеді</h3>${w.map(eRow).join('')}`:''}
+${pp.length?`<h3>Төлемді растаңыз</h3>${pp.map(p=>`<div class="li">${av(p.from_user)}<div class="g1"><b>${E(nm(p.from_user))}</b><br><small>${fmt(p.amount)} төледі</small></div><button class="btn s" onclick="cp('${p.id}')">Алдым</button></div>`).join('')}`:''}
+<h3>Соңғы шығындар</h3>${EX.slice(0,5).map(eRow).join('')||'<p class="mu">Шығындар әлі жоқ. Алдымен «Достар» бөлімінде дос қосыңыз.</p>'}`}
+function newExp(){const f=friends();if(!f.length){toast('Алдымен «Достар» бөлімінде дос қосыңыз');return go('friends')}D={title:'',payer:U.id,items:[{n:'',p:'',w:[U.id,...f]}]};go('split')}
+function form(){const all=[U.id,...friends()],t=D.items.reduce((s,i)=>s+(+i.p||0),0);return`<div class="card"><h3 style="margin-top:0">Жаңа шығын</h3><input placeholder="Атауы (мысалы, бильярд)" maxlength="80" value="${E(D.title)}" oninput="D.title=this.value">
+<label>Кім төледі</label><select onchange="D.payer=this.value">${all.map(u=>`<option value="${u}" ${u==D.payer?'selected':''}>${E(nm(u))}</option>`).join('')}</select>
+${D.items.map((it,i)=>`<div class="item"><div class="row"><input placeholder="Тауар" maxlength="80" value="${E(it.n)}" oninput="D.items[${i}].n=this.value"><input type="number" inputmode="numeric" min="1" placeholder="₸" value="${it.p}" oninput="D.items[${i}].p=this.value;tot()" style="width:110px"><button class="x" onclick="D.items.splice(${i},1);render()">✕</button></div><div class="chips">${all.map(u=>`<span class="chip ${it.w.includes(u)?'on':''}" onclick="tw(${i},'${u}')">${E(nm(u))}</span>`).join('')}</div></div>`).join('')}
+<button class="btn o s" onclick="addItem()" style="margin-top:8px">＋ Тауар қосу</button>
+<p>Барлығы: <b id="tot">${fmt(t)}</b> <small>— үлестер осы сомаға дәл тең болады</small></p><div class="row"><button class="btn o" onclick="D=null;render()">Болдырмау</button><button class="btn" id="sb" onclick="sub()">Растауға жіберу</button></div></div>`}
+function addItem(){D.items.push({n:'',p:'',w:[U.id,...friends()]});render()}
+const tot=()=>$('tot').textContent=fmt(D.items.reduce((s,i)=>s+(+i.p||0),0));
+function tw(i,u){const w=D.items[i].w,k=w.indexOf(u);k<0?w.push(u):w.splice(k,1);render()}
+async function sub(){const its=D.items.map(i=>({name:i.n.trim(),price:Math.round(+i.p),users:i.w}));
+if(!D.title.trim())return toast('Атауын жазыңыз');if(!its.length||its.some(i=>!i.name||!(i.price>0)))return toast('Әр тауардың атауы және 0-ден жоғары бағасы болуы керек');if(its.some(i=>!i.users.length))return toast('Әр тауарға қатысушыларды таңдаңыз');
+$('sb').disabled=true;const{error}=await sb.rpc('create_expense',{p_title:D.title.trim(),p_payer:D.payer,p_group:null,p_items:its});if(error){$('sb').disabled=false;return toast(error.message)}
+D=null;await load();toast('Жіберілді — қарыз барлығы растағаннан кейін пайда болады')}
+function split(){return D?form():`<button class="btn" onclick="newExp()">＋ Жаңа шығын</button><h3>Шығындар</h3>${EX.map(eRow).join('')||'<p class="mu">Шығындар әлі жоқ.</p>'}`}
+function show(id){const e=EX.find(x=>x.id==id),s=shares(e),st=stat(e),mine=e.expense_approvals.find(a=>a.user_id==U.id);
+sheet(`<h3 style="margin-top:0">${E(e.title)}</h3><p class="mu">${E(nm(e.payer))} төледі · ${fd(e.created_at)} · ${chip(st)}</p>
+${e.expense_items.map(i=>`<div class="li"><div class="g1">${E(i.name)}<br><small>${i.item_participants.map(p=>E(nm(p.user_id))).join(', ')}</small></div><b>${fmt(i.price)}</b></div>`).join('')}
+<p><b>Барлығы ${fmt(tt(e))}</b></p><h3>Әр адамның үлесі</h3>${Object.entries(s).map(([u,v])=>`<div class="li"><div class="g1">${E(nm(u))}</div>${fmt(v)}</div>`).join('')}
+<h3>Растаулар</h3>${e.expense_approvals.map(a=>`<div class="li"><div class="g1">${E(nm(a.user_id))} <small>${{wait:'күтуде',ok:'растады',no:'қабылдамады',ask:'нақтылау сұрады'}[a.status]}</small></div></div>`).join('')||'<p class="mu">Растау қажет емес.</p>'}
+${mine&&mine.status!='ok'&&st!='rejected'?`<div class="row" style="margin-top:12px"><button class="btn s" onclick="rs('${e.id}','ok')">Растау</button><button class="btn s o" onclick="rs('${e.id}','ask')">Сұрау</button><button class="btn s o" onclick="rs('${e.id}','no')">Қабылдамау</button></div>`:''}`)}
+async function rs(id,v){const{error}=await sb.rpc('respond_expense',{p_expense:id,p_status:v});if(error)return toast(error.message);await load();show(id)}
+async function pay(f,a){const{error}=await sb.rpc('mark_paid',{p_to:f,p_amount:a});if(error)return toast(error.message);await load();toast('Төледі деп белгіленді — алушы растауы керек')}
+async function cp(id){const{error}=await sb.rpc('confirm_payment',{p_id:id});if(error)return toast(error.message);await load()}
+function friendsV(){const inc=FR.filter(f=>f.status=='pending'&&f.addressee==U.id),out=FR.filter(f=>f.status=='pending'&&f.requester==U.id),bal=Object.fromEntries(BL.map(b=>[b.friend,b.amount]));
+return`<div class="card"><label>Дос іздеу (аты немесе логин)</label><div class="row"><input id="sq" placeholder="Мысалы, miras" maxlength="30" onkeydown="if(event.key=='Enter')srch()"><button class="btn s" onclick="srch()">Іздеу</button></div><div id="sr">${srHtml()}</div></div>
+${inc.length?`<h3>Достық сұраныстары</h3>${inc.map(f=>`<div class="li">${av(f.requester)}<div class="g1"><b>${E(nm(f.requester))}</b></div><button class="btn s" onclick="acc('${f.id}')">Қабылдау</button><button class="btn s o" onclick="del('${f.id}')">✕</button></div>`).join('')}`:''}
+<h3>Достарым</h3>${friends().map(u=>{const b=bal[u]||0,w=PY.some(p=>p.from_user==U.id&&p.to_user==u&&p.status=='sent');return`<div class="li">${av(u)}<div class="g1"><b>${E(nm(u))}</b><br><small>${PE[u]?.username?'@'+E(PE[u].username):''}</small></div><div style="text-align:right"><span class="${b<0?'neg':''}">${b>0?'қарызы '+fmt(b):b<0?'сіз қарызсыз '+fmt(-b):'есеп жабық'}</span>${b<0?`<br>${w?'<small>Растау күтілуде</small>':`<button class="btn s" onclick="pay('${u}',${-b})">Төледім</button>`}`:''}</div></div>`}).join('')||'<p class="mu">Достар әлі жоқ.</p>'}
+${out.length?`<h3>Жіберілген сұраныстар</h3>${out.map(f=>`<div class="li">${av(f.addressee)}<div class="g1">${E(nm(f.addressee))}</div><small>күтуде</small></div>`).join('')}`:''}
+${PY.length?`<h3>Төлемдер</h3>${PY.slice(0,10).map(p=>`<div class="li"><div class="g1">${E(nm(p.from_user))} → ${E(nm(p.to_user))}<br><small>${fmt(p.amount)} · ${fd(p.created_at)}</small></div>${chip(p.status=='sent'?'pending':'paid')}</div>`).join('')}`:''}`}
+const srHtml=()=>SR.map(p=>`<div class="li">${av(p.id)}<div class="g1"><b>${E(p.name)}</b><br><small>${p.username?'@'+E(p.username):''}</small></div><button class="btn s" onclick="addF('${p.id}')">Қосу</button></div>`).join('');
+async function srch(){const t=$('sq').value.trim().replace(/[,()%*\\]/g,'');if(t.length<2)return toast('Кемінде 2 таңба жазыңыз');
+const{data,error}=await sb.from('profiles').select('id,name,username').or(`name.ilike.%${t}%,username.ilike.%${t}%`).neq('id',U.id).limit(10);if(error)return toast(error.message);
+const known=new Set(FR.flatMap(f=>[f.requester,f.addressee]));SR=(data||[]).filter(p=>!known.has(p.id));SR.forEach(p=>PE[p.id]=p);$('sr').innerHTML=srHtml()||'<p class="mu">Ешкім табылмады.</p>'}
+async function addF(id){const{error}=await sb.from('friendships').insert({requester:U.id,addressee:id});if(error)return toast(error.message);SR=SR.filter(p=>p.id!=id);await load();toast('Сұраныс жіберілді')}
+async function acc(id){const{error}=await sb.from('friendships').update({status:'accepted'}).eq('id',id);if(error)return toast(error.message);await load()}
+async function del(id){await sb.from('friendships').delete().eq('id',id);await load()}
+function prof(){return`<div class="card"><div class="row"><span class="av" style="width:56px;height:56px;font-size:22px">${E((P.name||'?')[0])}</span><div class="g1"><small>${E(U.email)}</small></div></div>
+<label>Аты</label><input id="pn" maxlength="40" value="${E(P.name)}"><label>Логин (достар іздеу үшін: a-z, 0-9, _ ; 3–20 таңба)</label><input id="pu" maxlength="20" placeholder="мысалы, miras_k" value="${E(P.username||'')}">
+<button class="btn" onclick="saveP()">Сақтау</button></div>
+<div class="card"><b>Құпиялылық</b><p class="mu" style="margin:6px 0 0">Достар тек сіз қатысқан шығындарды көреді. Дерекқор қатарлық қорғаумен (RLS) қорғалған.</p></div>
+<button class="btn o" onclick="out()">Шығу</button>`}
+async function saveP(){const n=$('pn').value.trim(),u=$('pu').value.trim().toLowerCase()||null;if(!n)return toast('Атыңызды жазыңыз');if(u&&!/^[a-z0-9_]{3,20}$/.test(u))return toast('Логин: тек a-z, 0-9, _ және 3–20 таңба');
+const{error}=await sb.from('profiles').update({name:n,username:u}).eq('id',U.id);if(error)return toast(error.code=='23505'?'Бұл логин бос емес':error.message);P.name=n;P.username=u;PE[U.id]={...PE[U.id],name:n,username:u};render();toast('Сақталды')}
+/* ---------- boot ---------- */
+(async()=>{const{data}=await sb.auth.getSession();data.session?start(data.session.user):authView()})();
+</script></body></html>
